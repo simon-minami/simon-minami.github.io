@@ -332,53 +332,39 @@ body {
 
 .affiliation-grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
-    align-items: start;
-    width: 100%;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    list-style: none;
+    margin: 12px 0 20px;
+    padding: 0;
+    text-align: center;
 }
-
-.affiliation-card {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-}
-
-/* Current affiliation first, followed by prior experience and education. */
-.affiliation-card:nth-child(1) { order: 2; }
-.affiliation-card:nth-child(2) { order: 1; }
-.affiliation-card:nth-child(3) { order: 3; }
-.affiliation-card:nth-child(4) { order: 4; }
-
 
 .affiliation-card img {
-    width: 100px;
-    height: 100px;
-    object-fit: contain;
     display: block;
-    margin-bottom: 0;
-}
-
-.affiliation-card.placeholder {
-    visibility: hidden;
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    margin: 0 auto 10px;
 }
 
 .affiliation-text {
-    width: auto;
-    font-size: 11px;
-    text-align: left;
-    }
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 0 5px;
+}
+
+.affiliation-text strong,
+.affiliation-text em {
+    display: block;
+}
+
+.affiliation-text em {
+    color: #526577;
+    margin-bottom: 4px;
+}
 
 .affiliation-text a {
     font-size: inherit;
-    line-height: inherit;
-}
-
-@media screen and (max-width: 1024px) {
-    .affiliation-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-    }
 }
 
 @media screen and (max-width: 768px) {
@@ -437,30 +423,15 @@ body {
     }
     
     .affiliation-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-        justify-items: start;
-        margin-bottom: 28px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 20px;
     }
-    
-    .affiliation-card {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-    }
-    
+
     .affiliation-card img {
-        width: 80px !important;
-        height: 80px !important;
-        max-width: none !important;
-        margin-bottom: 4px;
+        max-width: 70px !important;
+        height: 70px !important;
     }
-    
-    .affiliation-text {
-        font-size: 11px;
-        text-align: left;
-    }
-    
+
     .publications-table {
         border-spacing: 0 24px !important;
         margin-top: 18px !important;
@@ -493,7 +464,5 @@ body {
         padding: 0 0 20px 0 !important;
     }
     
-    .affiliation-card.placeholder {
-        display: none;
-    }
+
 }
